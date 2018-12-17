@@ -1,6 +1,8 @@
 here we categorize by compiler and Mumps version.
 
-## Gfortran, without MKL
+## Gfortran, using system distribution packages
+
+This was done only from package obtained by `apt install libmumps-dev` and similar.
 
 ### All passed (6/6 tests)
 
