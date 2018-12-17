@@ -58,8 +58,10 @@ Ubuntu 18.04  | 7.3.0      | 5.1.2   | 2.1.1    | 8e998aef90
 
 ## Gfortran, with MKL
 
-Segfaults with Gfortran 7.3.0 on Ubuntu 18.04
+Using Gfortran 7.3.0 on Ubuntu 18.04:
 
-[error logs](https://gist.github.com/scivision/59d62f02bc73e84f514a71489ad177ef)
+* [Segfaults on **2D**](https://gist.github.com/scivision/59d62f02bc73e84f514a71489ad177ef)
+* completes on 3D, with larger than desired error (need to evaluate plots
+
 
 ## Intel `ifort`
