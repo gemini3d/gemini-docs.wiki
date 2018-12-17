@@ -30,6 +30,7 @@ Ubuntu 16.04  | 6.5.0      | 4.10.0  | 1.10.2   | c4f42c9bb8d
 Ubuntu 18.04  | 7.3.0      | 5.1.2   | 2.1.1    | c4f42c9bb8d
 
 
+
 ## Gfortran, user MUMPS / Scalapack
 
 1. in `scivision/fortran-libs`:
@@ -52,3 +53,11 @@ OS            |  Compiler  |  MUMPS  | OpenMPI  | Git rev.
 --------------|------------|---------|----------|------------
 Ubuntu 16.04  | 6.5.0      | 5.1.2   | 1.10.2   | 8e998aef90
 Ubuntu 18.04  | 7.3.0      | 5.1.2   | 2.1.1    | 8e998aef90
+
+
+### Some passed (4/6 tests, numerical accuracy, need to look at plots)
+
+OS            |  Compiler  |  MUMPS  | OpenMPI  | Git rev.
+--------------|------------|---------|----------|------------
+Cygwin64/Win10| 7.3.0      | 5.1.2   | 3.1.3   | cb8d1a96776
+
