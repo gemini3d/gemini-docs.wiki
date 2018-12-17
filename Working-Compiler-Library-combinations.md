@@ -2,7 +2,25 @@ here we categorize by compiler and Mumps version.
 
 ## Gfortran, using system distribution packages
 
-This was done only from package obtained by `apt install libmumps-dev` and similar.
+1. install libs
+   ```sh
+   apt install gfortran libmumps-dev libopenmpi-dev openmpi-bin
+   ```
+2. in `gemini/`:
+   ```sh
+   cd objects
+
+   cmake ..
+
+   cmake --build .
+   ```
+3. run tests
+   ```sh
+   cd objects
+   ctest --output-on-failure
+   ```
+
+
 
 ### All passed (6/6 tests)
 
@@ -13,6 +31,20 @@ Ubuntu 18.04  | 7.3.0      | 5.1.2   | 2.1.1    | c4f42c9bb8d
 
 
 ## Gfortran, user MUMPS / Scalapack
+
+1. in `scivision/fortran-libs`:
+   ```sh
+   ./build_gnu_noMKL.sh
+   ```
+2. in `gemini/`:
+   ```sh
+   ./build_gnu_noMKL.sh
+   ```
+3. run tests
+   ```sh
+   cd objects
+   ctest --output-on-failure
+   ```
 
 ### All passed (6/6 tests)
 
