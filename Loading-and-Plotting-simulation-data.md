@@ -54,8 +54,3 @@ The grid structure, by itself, can be read in by the MATLAB function 'readgrid.m
 
 Note that the electric field is not included in the output file, but that it can be calculated from this output by taking -vxB at an altitude above about 200 km or by differentiating the top boundary electric potential 'Phitop' with respect to the x2 and x3 variables; however, note that if a curvilinear grid is used the derivatives must include the appropriate metric factors.
 
-
-## Computing total electron content (TEC)
-
-TEC and magnetic field variations can be calculated as a post-processing step in which the simulation data are read in and interpolated onto a regular geographic grid and then integrated accordingly using scripts in the './vis' directory - see `TECcalc.m`.  
-An example of how to plot TEC computed by this script is included in `TECplot_map.m` (requires MATLAB mapping toolbox).  
