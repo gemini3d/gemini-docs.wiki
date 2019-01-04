@@ -1,5 +1,5 @@
 Gemini is shifting to HDF5 as the primary I/O.
-HDF5 allows instantaneous access to extremely large datasets, with metadata and easy visual previews.
+HDF5 allows instantaneous access to extremely large datasets, with metadata and [easy visual editors](https://www.scivision.co/view-hdf5-data-gui/).
 Currently, Gemini works with HDF5 library versions 1.10 or 1.8.
 
 ## Linux
