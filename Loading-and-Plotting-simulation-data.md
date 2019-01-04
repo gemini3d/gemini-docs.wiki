@@ -1,4 +1,13 @@
-Either MATLAB or GNU Octave is required to load the output file via scripts in the 
+GEMINI `*.m` scripts require either:
+
+* GNU Octave &ge; 4.0
+* Matlab &ge; R2007b
+
+Note that only the essential scripts needed to setup a simple example, and plot the results are included in the main GEMINI repository.  
+[Gemini-scripts repository](https://github.com/mattzett/GEMINI-scripts/) has more involved examples.  
+
+
+The plotting scripts are mostly in the 
 [vis/](https://github.com/mattzett/GEMINI/tree/master/vis) 
 directory.
 The results for an entire simulation can be plotted using [plotall.m](https://github.com/mattzett/GEMINI/blob/master/vis/plotall.m).
