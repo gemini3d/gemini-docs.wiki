@@ -1,3 +1,6 @@
+When making a totally new simulation (different location, grid, etc.) you must first 
+[create a new simulation](https://github.com/mattzett/GEMINI/wiki/Create-a-new-simulation)
+
 ## `config.ini` format
 
 Each simulation needs an input file that specifies location of initial conditions and other pertinent information for the simulation.  
