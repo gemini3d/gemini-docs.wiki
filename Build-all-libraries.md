@@ -69,17 +69,23 @@ git clone https://github.com/Reference-LAPACK/lapack
 mkdir build
 cd build
 cmake -DCMAKE_INSTALL_LIBDIR=$HOME/.local/lapack ..
-cmake --build -j . --target install
+cmake --build -j . --target install -- -l 2
 ```
 
 ## ScalaPACK
+
+To install LAPACK without compiling: 
+* Ubuntu / Debian: `apt install libscalapack-openmpi-dev` 
+* CentOS:  `yum install scalapack-openmpi-devel`
+* MacOS: `brew install scalapack`
+
 Scalapack requires that OpenMPI and LAPACK be working first.
 
 ```sh
 git clone https://github.com/scivision/fortran-libs
-cd fortran-libs/scalapack
+cd fortran-libs/scalapack/build
 
-cmake -Wno-dev -DMPI_ROOT=$HOME/.local/openmpi-4.0 -DLAPACK_ROOT=$HOME/.local/lapack .
+cmake -Wno-dev -DCMAKE_INSTALL_PREFIX=$HOME/.local/scalapack -DMPI_ROOT=$HOME/.local/openmpi-4.0 -DLAPACK_ROOT=$HOME/.local/lapack ..
 
-cmake --build -j .
+cmake --build -j . --target install -- -l 2
 ```
