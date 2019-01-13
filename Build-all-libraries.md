@@ -89,3 +89,22 @@ cmake -Wno-dev -DCMAKE_INSTALL_PREFIX=$HOME/.local/scalapack -DMPI_ROOT=$HOME/.l
 
 cmake --build -j . --target install -- -l 2
 ```
+
+## MUMPS
+
+
+MUMPS `make` can't use the `-j` option due to the Makefile.
+Ensure `mpif90` and `mpicc` point to the desired compiler--you may need to use the full path to the compiler executable.
+```sh
+export FC=mpif90
+export CC=mpicc
+
+make d FC=$FC FL=$FC CC=$CC \
+LSCOTCHDIR= ISCOTCH= \
+LMETISDIR= IMETIS= \
+SCALAPDIR=../../scalapack \
+SCALAP='-L$(SCALAPDIR) -lscalapack' \
+ORDERINGSF=-Dpord
+
+make install
+```
