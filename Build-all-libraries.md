@@ -7,7 +7,6 @@ These procedures work across operating systems, including:
 * Linux (CentOS, Ubuntu, et al)
 * MacOS
 * Windows (incl. native Windows, Cygwin and Windows Subsystem for Linux).
-  For native Windows, MinGW is recommended in general.
 
 These procedures assume you have already installed:
 * Git client
