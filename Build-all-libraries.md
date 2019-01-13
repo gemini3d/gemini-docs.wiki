@@ -71,3 +71,15 @@ cd build
 cmake -DCMAKE_INSTALL_LIBDIR=$HOME/.local/lapack ..
 cmake --build -j . --target install
 ```
+
+## ScalaPACK
+Scalapack requires that OpenMPI and LAPACK be working first.
+
+```sh
+git clone https://github.com/scivision/fortran-libs
+cd fortran-libs/scalapack
+
+cmake -Wno-dev -DMPI_ROOT=$HOME/.local/openmpi-4.0 -DLAPACK_ROOT=$HOME/.local/lapack .
+
+cmake --build -j .
+```
