@@ -96,6 +96,9 @@ cmake --build -j . --target install -- -l 2
 MUMPS `make` can't use the `-j` option due to the Makefile.
 Ensure `mpif90` and `mpicc` point to the desired compiler--you may need to use the full path to the compiler executable.
 ```sh
+git clone https://github.com/scivision/fortran-libs
+cd fortran-libs/MUMPS/build
+
 export FC=mpif90
 export CC=mpicc
 
