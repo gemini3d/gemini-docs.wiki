@@ -76,42 +76,17 @@ cmake -DCMAKE_INSTALL_LIBDIR=$HOME/.local/lapack ..
 cmake --build -j . --target install -- -l 2
 ```
 
-## ScalaPACK
+## ScalaPACK and MUMPS
 
-To install LAPACK without compiling: 
-* Ubuntu / Debian: `apt install libscalapack-openmpi-dev` 
-* CentOS:  `yum install scalapack-openmpi-devel`
-* MacOS: `brew install scalapack`
-
-Scalapack requires that OpenMPI and LAPACK be working first.
+To install ScalaPACK and MUMPS without compiling: 
+* Ubuntu / Debian: `apt install libscalapack-openmpi-dev libmumps-dev` 
+* CentOS:  `yum install scalapack-openmpi-devel mumps-devel`
+* MacOS: `brew install scalapack mumps`
 
 ```sh
 git clone https://github.com/scivision/fortran-libs
-cd fortran-libs/scalapack/build
-
-cmake -Wno-dev -DCMAKE_INSTALL_PREFIX=$HOME/.local/scalapack -DMPI_ROOT=$HOME/.local/openmpi-4.0 -DLAPACK_ROOT=$HOME/.local/lapack ..
-
-cmake --build -j . --target install -- -l 2
+cd fortran-libs
+./build_self.sh
 ```
 
-## MUMPS
-
-
-MUMPS `make` can't use the `-j` option due to the Makefile.
-Ensure `mpif90` and `mpicc` point to the desired compiler--you may need to use the full path to the compiler executable.
-```sh
-git clone https://github.com/scivision/fortran-libs
-cd fortran-libs/MUMPS/build
-
-export FC=mpif90
-export CC=mpicc
-
-make d FC=$FC FL=$FC CC=$CC \
-LSCOTCHDIR= ISCOTCH= \
-LMETISDIR= IMETIS= \
-SCALAPDIR=../../scalapack \
-SCALAP='-L$(SCALAPDIR) -lscalapack' \
-ORDERINGSF=-Dpord
-
-make install
-```
+That script assumes you have already compiled OpenMPI 3.1 yourself. Check the $*ROOT variables at the top of the script to ensure they match your directory preferences.
