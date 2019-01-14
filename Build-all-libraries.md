@@ -48,7 +48,7 @@ under `$HOME/.local/openmpi-4.0` by:
 1. Download OpenMPI [source](https://www.open-mpi.org/software/ompi/)
 2. configure OpenMPI for your compiler. Be sure `which gcc` etc. points to the desired compiler.
    ```sh
-   ./configure --prefix=$HOME/.local/openmpi-4.0 CC=gcc CXX=g++ F77=gfortran FC=gfortran
+   ./configure --prefix=$HOME/.local/openmpi-4.0 CC=gcc CXX=g++ FC=gfortran
    ```
 3. build and install
    ```sh
