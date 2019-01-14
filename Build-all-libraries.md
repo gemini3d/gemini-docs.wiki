@@ -42,7 +42,9 @@ To install OpenMPI without compiling:
 * CentOS:  `yum install openmpi-devel`
 * MacOS: `brew install open-mpi`
 
-Note: at this time, it appears that OpenMPI 4.0 and BLACS/Scalapack may be incompatible due to obsolete Scalapack syntax. Try OpenMPI 3.1.
+---
+If you need to build OpenMPI, it takes about 10 minutes.
+At this time, it appears that OpenMPI 4.0 and BLACS/Scalapack may be incompatible due to obsolete Scalapack syntax. Try OpenMPI 3.1.
 
 Otherwise, 
 [install OpenMPI](https://www.scivision.co/build-openmpi-fortran/)
