@@ -42,13 +42,15 @@ To install OpenMPI without compiling:
 * CentOS:  `yum install openmpi-devel`
 * MacOS: `brew install open-mpi`
 
+Note: at this time, it appears that OpenMPI 4.0 and BLACS/Scalapack may be incompatible due to obsolete Scalapack syntax. Try OpenMPI 3.1.
+
 Otherwise, 
 [install OpenMPI](https://www.scivision.co/build-openmpi-fortran/)
-under `$HOME/.local/openmpi-4.0` by:
+under `$HOME/.local/openmpi-3.1` by:
 1. Download OpenMPI [source](https://www.open-mpi.org/software/ompi/)
 2. configure OpenMPI for your compiler. Be sure `which gcc` etc. points to the desired compiler.
    ```sh
-   ./configure --prefix=$HOME/.local/openmpi-4.0 CC=gcc CXX=g++ FC=gfortran
+   ./configure --prefix=$HOME/.local/openmpi-3.1 CC=gcc CXX=g++ FC=gfortran
    ```
 3. build and install
    ```sh
