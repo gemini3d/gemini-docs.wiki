@@ -39,7 +39,7 @@ GNU Fortran 6, 7, 8, 9, etc. are fine, but not older versions.
 ## OpenMPI
 To install OpenMPI without compiling:
 * Ubuntu / Debian: `apt install libopenmpi-dev openmpi-bin` 
-* CentOS:  `yum install lapack-devel`
+* CentOS:  `yum install openmpi-devel`
 * MacOS: `brew install open-mpi`
 
 Otherwise, 
