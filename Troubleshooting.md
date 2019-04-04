@@ -13,3 +13,12 @@ with this:
 
       param=backEuler3D(param,A,B,C,D,E,dt,x%dx1,x%dx1i)    !1st order method, likely deprecated but needs to be kept here for debug purposes, perhaps?
 !  param=TRBDF23D(param,A,B,C,D,E,dt,x)
+
+
+Issue:  Occasionally MUMPS will throw an error because it underestimated the amount of memory needed for a solve. 
+
+Possible fixes:  
+
+If this happens a workaround is to uncomment (or add) this line of code to the potential solver being used for your simulations:
+mumps_par%ICNTL(14)=50
+If the problem persists try changing the number to 100.
