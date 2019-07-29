@@ -12,13 +12,13 @@ Git is very widely used for software project management.
 ## Install CMake
 CMake is one of the most popular build systems, used to quickly build programs of all sizes on any operating system.
 
-* Linux: use [cmake_setup.sh](https://github.com/scivision/cmake-utils/blob/master/cmake_setup.sh)
+* Linux: [cmake_setup.py](https://github.com/scivision/cmake-utils/blob/master/cmake_setup.py)
 * MacOS: `brew install cmake`
 * Windows: Download [CMake](https://cmake.org/download/)
 
 ## Install compiler
 
-GNU Fortran 6, 7, 8, 9, etc. are fine, but not older versions.
+GNU Fortran 6 or newer (newer Gfortran versions are faster and generally better).
 
 * Linux
   * Ubuntu / Debian: `apt install gfortran`
@@ -34,9 +34,10 @@ GNU Fortran 6, 7, 8, 9, etc. are fine, but not older versions.
     ```
 
 * MacOS `brew install gcc`
-* Windows (native) https://www.scivision.co/windows-gcc-gfortran-cmake-make-install/
+* Windows (native) https://www.scivision.dev/windows-gcc-gfortran-cmake-make-install/
 
 ## OpenMPI
+
 To install OpenMPI without compiling:
 * Ubuntu / Debian: `apt install libopenmpi-dev openmpi-bin` 
 * CentOS:  `yum install openmpi-devel`
@@ -49,6 +50,7 @@ At this time, it appears that OpenMPI 4.0 and BLACS/Scalapack may be incompatibl
 Otherwise, 
 [install OpenMPI](https://www.scivision.co/build-openmpi-fortran/)
 under `$HOME/.local/openmpi-3.1` by:
+
 1. Download OpenMPI [source](https://www.open-mpi.org/software/ompi/)
 2. configure OpenMPI for your compiler. Be sure `which gcc` etc. points to the desired compiler.
    ```sh
@@ -56,12 +58,13 @@ under `$HOME/.local/openmpi-3.1` by:
    ```
 3. build and install
    ```sh
-   make -s -j -l 2
+   make -s -j -l 4
    
    make install   # no sudo
    ```
 
 ## LAPACK
+
 To install LAPACK without compiling: 
 * Ubuntu / Debian: `apt install liblapack-dev` 
 * CentOS:  `yum install lapack-devel`
@@ -70,22 +73,25 @@ To install LAPACK without compiling:
 Otherwise, install `libblas.a` and `liblapack.a` under `$HOME/.local/lapack/` by:
 ```sh
 git clone https://github.com/Reference-LAPACK/lapack
-mkdir build
-cd build
-cmake -DCMAKE_INSTALL_LIBDIR=$HOME/.local/lapack ..
-cmake --build -j . --target install -- -l 2
+
+cmake -B build -DCMAKE_INSTALL_LIBDIR=$HOME/lib_gcc/lapack ..
+
+cmake --build build --parallel --target install
 ```
 
 ## ScalaPACK and MUMPS
 
 To install ScalaPACK and MUMPS without compiling: 
+
 * Ubuntu / Debian: `apt install libscalapack-openmpi-dev libmumps-dev` 
 * CentOS:  `yum install scalapack-openmpi-devel mumps-devel`
 * MacOS: `brew install scalapack mumps`
 
 ```sh
 git clone https://github.com/scivision/fortran-libs
+
 cd fortran-libs
+
 ./build_self.sh
 ```
 
