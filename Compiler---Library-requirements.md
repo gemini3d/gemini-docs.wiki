@@ -1,8 +1,7 @@
 The CMake build system is used to manage the large number of dependencies and external libraries needed to compile GEMINI.  
-CMake &ge; 3.12 is required.
 If needed, CMake is easily installed in a minute *without* sudo/admin on:
 
-* Linux: use [cmake_setup.sh](https://github.com/scivision/cmake-utils/blob/master/cmake_setup.sh)
+* Linux: use [cmake_setup.py](https://github.com/scivision/cmakeutils/blob/master/cmake_setup.py)
 * MacOS: `brew install cmake`
 * [Windows](https://cmake.org/download)
 
@@ -15,7 +14,7 @@ Compiler wrappers `mpifort` or `mpiifort` can be used.  Fortran 2008 `submodule`
 * Cray `ftn`
 * IBM XL
 
-It is anticipated in Spring 2019 some of the following compilers will also be working:
+It is anticipated in 2020 some of the following compilers will also be working:
 
 * Flang
 * NAG
@@ -25,9 +24,9 @@ It is anticipated in Spring 2019 some of the following compilers will also be wo
 
 Tested versions include:
 
-* HDF5 1.8 or 1.10 
+* HDF5 1.8, 1.10, 1.12
 * OpenMPI 1.10, 2.1, 3.1, 4.0
-* MUMPS 4.10, 5.1
-* SCALAPACK 2.0
+* MUMPS 4.10, 5.1, 5.2
+* SCALAPACK 2.0, 2.1
 * LAPACK95 3.0  (optional)
-* NCAR GLOW (optional)   enabled by `cmake -DUSEGLOW=yes ..` option
+* NCAR GLOW (optional)   enabled by `cmake -Dglow=yes` option
