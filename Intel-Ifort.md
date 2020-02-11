@@ -1,4 +1,7 @@
-at this time, `ifort` segfaults early in execution. This is a todo to fix, it's been broken for a long time, maybe forever.
+Intel ifort for Linux segfaults for 3D simulations. An experiment to disable output file writing let Gemini run to completion without segfault. We haven't yet tried HDF5 to see if that works. 
+
+Intel ifort for Windows did run with HDF5, but then around early Feb 2020 I noticed it would crash as well. This issue may be unrelated to Linux ifort. 
+
 
 with commit `5bb10bcc05eda`:
 
