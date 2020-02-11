@@ -4,19 +4,18 @@ here we categorize by compiler and Mumps version.
 
 1. install libs
    ```sh
-   apt install gfortran libmumps-dev libopenmpi-dev openmpi-bin
+   apt install gfortran libopenmpi-dev openmpi-bin
    ```
 2. in `gemini/`:
    ```sh
-   cd objects
+   cmake -B build
 
-   cmake ..
-
-   cmake --build .
+   cmake --build build -j
    ```
 3. run tests
    ```sh
-   cd objects
+   cd build
+
    ctest --output-on-failure
    ```
 
