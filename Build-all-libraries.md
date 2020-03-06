@@ -49,9 +49,7 @@ To install OpenMPI without compiling:
 If you need to build OpenMPI, it takes about 10-20 minutes.
 OpenMPI 4.0 requires Scalapack 2.1. OpenMPI 4.0 may require HPC IT staff help if currently using OpenMPI 3.1 as the interfaces changed.
 
-Otherwise, 
-[install OpenMPI](https://www.scivision.co/build-openmpi-fortran/)
-with gemini/scripts/compile_prereqs_gcc.py
+Otherwise, install OpenMPI with gemini/scripts/compile_prereqs_gcc.py
 
 
 ## LAPACK
