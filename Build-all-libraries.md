@@ -3,6 +3,7 @@ In general, we recommend NOT installing under system directories like `/usr/` in
 Consider installing under `/opt/`, `$HOME/.local/`, `%HOMEPATH%` or similar, without `sudo` or Admin privileges.
 
 ## Install Git
+
 Git is very widely used for software project management.
 
 * Linux / Windows Subsystem for Linux:  `apt install git`
@@ -10,6 +11,7 @@ Git is very widely used for software project management.
 * Windows (native) https://git-scm.com/download/win
 
 ## Install CMake
+
 CMake is one of the most popular build systems, used to quickly build programs of all sizes on any operating system.
 
 * Linux: [cmake_setup.py](https://github.com/scivision/cmake-utils/blob/master/cmake_setup.py)
@@ -34,7 +36,7 @@ GNU Fortran 6 or newer (newer Gfortran versions are faster and generally better)
     ```
 
 * MacOS `brew install gcc`
-* Windows (native) https://www.scivision.dev/windows-gcc-gfortran-cmake-make-install/
+* Windows - strongly recommend using Windows Subsystem for Linux with Gfortran or Intel compiler.
 
 ## OpenMPI
 
