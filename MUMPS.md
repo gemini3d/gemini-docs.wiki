@@ -6,7 +6,7 @@ A possible 20% or so speedup on small simulations was seen using METIS + Scotch 
 ## Building libraries
 
 While these libraries are available from most Linux distributions, if you desire to build the libraries, scripts are available for [MUMP](https://github.com/scivision/mumps) and [Scalapack](https://github.com/scivision/scalapack).
-CMake and Meson will autobuild MUMPS, Scalapack and/or Lapack if needed.
+CMake will autobuild MUMPS, Scalapack and/or Lapack if needed.
 
 ## MUMPS verbosity
 
