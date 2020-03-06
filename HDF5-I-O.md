@@ -1,11 +1,11 @@
-Gemini is shifting to HDF5 as the primary I/O.
+Gemini uses HDF5 as a primary file format.
 HDF5 allows instantaneous access to extremely large datasets, with metadata and [easy visual editors](https://www.scivision.co/view-hdf5-data-gui/).
-Gemini works with HDF5 library versions 1.12, 1.10 and 1.8.
+Gemini works with all currently supported HDF5 versions.
 
 ## Linux
 
 * `libhdf5-dev` (Ubuntu)
-* `hdf5-devel` (CentOS, available from [EPEL](https://centos.pkgs.org/7/epel-x86_64/hdf5-devel-1.8.12-10.el7.x86_64.rpm.html))
+* `hdf5-devel` (CentOS, available from EPEL)
 
 ## MacOS
 
