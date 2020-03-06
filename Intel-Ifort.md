@@ -1,7 +1,8 @@
-Intel ifort for Linux segfaults for 3D simulations. An experiment to disable output file writing let Gemini run to completion without segfault. We haven't yet tried HDF5 to see if that works. 
+Intel compilers work with HDF5 file IO, the text below is about a bug with raw binary files, which are not recommended in any case.
 
-Intel ifort for Windows did run with HDF5, but then around early Feb 2020 I noticed it would crash as well. This issue may be unrelated to Linux ifort. 
+---
 
+Intel ifort for Linux segfaults for 3D simulations with raw files. An experiment to disable output file writing let Gemini run to completion without segfault.
 
 with commit `5bb10bcc05eda`:
 
