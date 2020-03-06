@@ -46,24 +46,13 @@ To install OpenMPI without compiling:
 * MacOS: `brew install open-mpi`
 
 ---
-If you need to build OpenMPI, it takes about 10 minutes.
-At this time, it appears that OpenMPI 4.0 and BLACS/Scalapack may be incompatible due to obsolete Scalapack syntax. Try OpenMPI 3.1.
+If you need to build OpenMPI, it takes about 10-20 minutes.
+OpenMPI 4.0 requires Scalapack 2.1. OpenMPI 4.0 may require HPC IT staff help if currently using OpenMPI 3.1 as the interfaces changed.
 
 Otherwise, 
 [install OpenMPI](https://www.scivision.co/build-openmpi-fortran/)
-under `$HOME/.local/openmpi-3.1` by:
+with gemini/scripts/compile_prereqs_gcc.py
 
-1. Download OpenMPI [source](https://www.open-mpi.org/software/ompi/)
-2. configure OpenMPI for your compiler. Be sure `which gcc` etc. points to the desired compiler.
-   ```sh
-   ./configure --prefix=$HOME/.local/openmpi-3.1 CC=gcc CXX=g++ FC=gfortran
-   ```
-3. build and install
-   ```sh
-   make -s -j -l 4
-   
-   make install   # no sudo
-   ```
 
 ## LAPACK
 
