@@ -1,26 +1,32 @@
-This pages describes how to build all libraries (everything except the compiler) from scratch.
-In general, we recommend NOT installing under system directories like `/usr/` in case of mistake.
-Consider installing under `/opt/`, `$HOME/.local/`, `%HOMEPATH%` or similar, without `sudo` or Admin privileges.
+Gemini3D autobuilds all libraries used.
+However, if you prefer to manually build and install these libraries to speed up rebuilds, here is how.
 
-## Install Git
+---
+
+This pages describes how to build all libraries (everything except the compiler) from scratch.
+Consider installing under user home directory, without `sudo` or Admin privileges.
+
+## Git
 
 Git is very widely used for software project management.
 
 * Linux / Windows Subsystem for Linux:  `apt install git`
-* MacOS `brew install git`
-* Windows (native) https://git-scm.com/download/win
+* MacOS: `brew install git`
+* [Windows](https://git-scm.com/download)
 
-## Install CMake
+## CMake
 
 CMake is one of the most popular build systems, used to quickly build programs of all sizes on any operating system.
 
-* Linux: [cmake_setup.py](https://github.com/scivision/cmake-utils/blob/master/cmake_setup.py)
-* MacOS: `brew install cmake`
-* Windows: Download [CMake](https://cmake.org/download/)
+```sh
+python -m pip install cmake
+```
 
-## Install compiler
+Alternative for MacOS: `brew install cmake`
 
-GNU Fortran 6 or newer (newer Gfortran versions are faster and generally better).
+## Compiler
+
+GNU Fortran 7 or newer (newer Gfortran versions are faster and generally better).
 
 * Linux
   * Ubuntu / Debian: `apt install gfortran`
@@ -36,7 +42,7 @@ GNU Fortran 6 or newer (newer Gfortran versions are faster and generally better)
     ```
 
 * MacOS `brew install gcc`
-* Windows - strongly recommend using Windows Subsystem for Linux with Gfortran or Intel compiler.
+* Windows - MSYS2, Intel oneAPI or Windows Subsystem for Linux
 
 ## OpenMPI
 
@@ -49,7 +55,11 @@ To install OpenMPI without compiling:
 If you need to build OpenMPI, it takes about 10-20 minutes.
 OpenMPI 4.0 requires Scalapack 2.1. OpenMPI 4.0 may require HPC IT staff help if currently using OpenMPI 3.1 as the interfaces changed.
 
-Otherwise, install OpenMPI with gemini/scripts/compile_prereqs_gcc.py
+Otherwise, install OpenMPI using PyGemini by:
+
+```sh
+gemini_prereqs gcc openmpi
+```
 
 
 ## LAPACK
@@ -59,29 +69,59 @@ To install LAPACK without compiling:
 * CentOS:  `yum install lapack-devel`
 * MacOS: `brew install lapack`
 
-Otherwise, install `libblas.a` and `liblapack.a` under `$HOME/.local/lapack/` by:
+Otherwise, install `libblas.a` and `liblapack.a` by:
+
 ```sh
-git clone https://github.com/Reference-LAPACK/lapack
+git clone https://github.com/scivision/lapack
 
-cmake -B build -DCMAKE_INSTALL_LIBDIR=$HOME/lib_gcc/lapack ..
+cd lapack
 
-cmake --build build --parallel --target install
+cmake -B build -DCMAKE_INSTALL_PREFIX=~/lib_gcc/lapack
+
+cmake --build build --parallel
+
+cmake --install build
 ```
 
-## ScalaPACK and MUMPS
+Note that Intel oneAPI includes Lapack
 
-To install ScalaPACK and MUMPS without compiling: 
+## ScalaPACK
+
+To install ScalaPACK without compiling: 
 
 * Ubuntu / Debian: `apt install libscalapack-openmpi-dev libmumps-dev` 
 * CentOS:  `yum install scalapack-openmpi-devel mumps-devel`
 * MacOS: `brew install scalapack mumps`
 
 ```sh
-git clone https://github.com/scivision/fortran-libs
+git clone https://github.com/scivision/scalapack
 
-cd fortran-libs
+cd scalapack
 
-./build_self.sh
+cmake -B build -DCMAKE_INSTALL_PREFIX=~/lib_gcc/scalapack
+
+cmake --build build --parallel
+
+cmake --install build
 ```
 
-That script assumes you have already compiled OpenMPI 3.1 yourself. Check the $*ROOT variables at the top of the script to ensure they match your directory preferences.
+Note that Intel oneAPI includes Scalapack.
+
+## MUMPS
+
+To install MUMPS without compiling: 
+
+* Ubuntu / Debian: `apt install libmumps-dev` 
+* CentOS:  `yum install mumps-devel`
+
+```sh
+git clone https://github.com/scivision/mumps
+
+cd mumps
+
+cmake -B build -DCMAKE_INSTALL_PREFIX=~/lib_gcc/mumps
+
+cmake --build build --parallel
+
+cmake --install build
+```
