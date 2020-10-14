@@ -1,10 +1,16 @@
 Gemini3D autobuilds all libraries used.
-However, if you prefer to manually build and install these libraries to speed up rebuilds, here is how.
-
----
-
-This pages describes how to build all libraries (everything except the compiler) from scratch.
+However, if you prefer to manually build and install these libraries to speed up rebuilds, this page describes how to build all libraries (everything except the compiler) from scratch.
 Consider installing under user home directory, without `sudo` or Admin privileges.
+## Tested versions
+
+Tested versions include:
+
+* OpenMPI 1.10, 2.1 - 4.0  | IntelMPI 2019 | MS-MPI 10.0
+* MUMPS 4.10, 5.1, 5.2, 5.3
+  * Mumps &ge; 5.2 recommended to have vastly less verbose console output
+* SCALAPACK 2.0 / 2.1
+* LAPACK95 3.0  (optional)
+* HDF5 1.8.16 / 1.10 / 1.12
 
 ## Git
 
