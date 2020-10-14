@@ -20,4 +20,8 @@ Windows Subsystem for Linux works well, using Ubuntu 18.04 from the Microsoft Ap
 Cygwin is MISSING the Fortran HDF5 drivers.
 In general Cygwin has significantly slower performance than WSL, so users should normally be using WSL instead of Cygwin.
 
-The HDF5 binary download for Windows works with Intel ifort on Windows.
+MSYS2 HDF5 works with GCC
+
+## Intel oneAPI 
+
+Gemini3D will autobuild the HDF5 library on Windows, Mac or Linux. Other libraries used by Gemini3D also autobuild with Intel oneAPI, GCC or other suitable compilers.
