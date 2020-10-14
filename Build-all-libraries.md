@@ -61,10 +61,32 @@ Otherwise, install OpenMPI using PyGemini by:
 gemini_prereqs gcc openmpi
 ```
 
+which installs MPI under ~/lib_gcc/openmpi.
+
+Finally, set environment variable `MPI_ROOT=~/lib_gcc/openmpi`.
+
+## HDF5
+
+To install HDF5 without compiling:
+ 
+* Ubuntu / Debian: `apt install libhdf5-dev` 
+* CentOS:  `yum install hdf5-devel`
+* MacOS: `brew install hdf5`
+
+Otherwise, install OpenMPI using PyGemini by:
+
+```sh
+gemini_prereqs gcc hdf5
+```
+
+which installs HDF5 under ~/lib_gcc/hdf5.
+
+Finally, set environment variable `HDF5_ROOT=~/lib_gcc/hdf5`.
 
 ## LAPACK
 
-To install LAPACK without compiling: 
+To install LAPACK without compiling:
+ 
 * Ubuntu / Debian: `apt install liblapack-dev` 
 * CentOS:  `yum install lapack-devel`
 * MacOS: `brew install lapack`
@@ -76,14 +98,16 @@ git clone https://github.com/scivision/lapack
 
 cd lapack
 
-cmake -B build -DCMAKE_INSTALL_PREFIX=~/lib_gcc/lapack
+cmake -B build -DCMAKE_INSTALL_PREFIX=~/lib/lapack
 
 cmake --build build --parallel
 
 cmake --install build
 ```
 
-Note that Intel oneAPI includes Lapack
+Finally, set environment variable `LAPACK_ROOT=~/lib/lapack`.
+
+Note that Intel oneAPI includes Lapack.
 
 ## ScalaPACK
 
@@ -98,12 +122,14 @@ git clone https://github.com/scivision/scalapack
 
 cd scalapack
 
-cmake -B build -DCMAKE_INSTALL_PREFIX=~/lib_gcc/scalapack
+cmake -B build -DCMAKE_INSTALL_PREFIX=~/lib/scalapack
 
 cmake --build build --parallel
 
 cmake --install build
 ```
+
+Finally, set environment variable `SCALAPACK_ROOT=~/lib/scalapack`.
 
 Note that Intel oneAPI includes Scalapack.
 
@@ -119,9 +145,11 @@ git clone https://github.com/scivision/mumps
 
 cd mumps
 
-cmake -B build -DCMAKE_INSTALL_PREFIX=~/lib_gcc/mumps
+cmake -B build -DCMAKE_INSTALL_PREFIX=~/lib/mumps
 
 cmake --build build --parallel
 
 cmake --install build
 ```
+
+Finally, set environment variable `MUMPS_ROOT=~/lib/mumps`.
