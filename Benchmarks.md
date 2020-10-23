@@ -1,4 +1,6 @@
-As a base reference we occasionally test on a Raspberry Pi 4 computer with 2GB RAM. This Pi does not have a fan, so it quickly becomes thermally limited and cuts back CPU speed to 1.0 GHz.
+As a base reference we occasionally test on a Raspberry Pi 4 computer with 2GB RAM. This Pi does not have a fan, so it quickly becomes thermally limited and cuts back CPU speed to 1.0 GHz. 
+
+In general, the test numbering is out of order because CMake runs the non-MPI tests in parallel.
 
 ```
 $ ctest -S setup.cmake -V
