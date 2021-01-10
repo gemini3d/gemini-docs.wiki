@@ -15,10 +15,24 @@ The ionization "dependee" graph is large--one might view it full screen by right
 
 ![ionization dependee graph](https://github.com/gemini3d/GEMINI-docs/blob/master/cmake_graph/gfx/ionization.svg)
 
-The lower two rows of the dependee graph describe the external libraries MPI and HDF5.
-These internal details are not relevant to this discussion.
+The Fang module is an implementation of Fang 2008 (Maxwellian) and Fang 2010 (monoenergetic) papers that model ionization profiles vs. energetic particle precipitation.
+The [GLOW module](https://github.com/gemini3d/glow) has slight modifications from NCAR code to make GLOW work across compilers and operating systems.
+GLOW models photoionization and particle precipitation kinetics, including IR/visible/UV spectrum for the following wavelengths (Angstrom):
+
+* infrared: 7320 10400 7774 8446   
+* UV: 1356 1493 1304 3726 3644 3371 LBH(1400...1800)
+* visible: 4278 5200 5577 6300
+
+
+
+ 
+
+## Other Gemini3D modules
+
+The lower two rows of the ionizatoin dependee graph describe the external libraries MPI and HDF5, which are generally useful for many type of programs.
 The third row from the bottom shows the dependency on 
 [h5fortran](https://github.com/geospace-code/h5fortran), 
 [nc4fortran](https://github.com/geospace-code/nc4fortran) 
 and `pathlib` modules developed under NASA HDEE funding.
 They provide object-oriented Fortran interfaces to the HDF5, NetCDF4 and filesystem that are easier for scientists to use than the complex low-level functional interfaces intended for use by software engineers.
+The `const` module is a structure that holds numerous physical numerical constants and other program parameters.
