@@ -24,7 +24,7 @@ The following discussion focuses on `ns` for brevity.
 * `lsp=7` for six ions and electrons
 * `lx1`, `lx2`, `lx3` are the grid sizes of each dimensions. 2 "ghost cells" are padded to both ends of each dimension to account for [MPI haloing](https://wgropp.cs.illinois.edu/courses/cs598-s15/lectures/lecture25.pdf), a technique used for information exchange at grid boundaries between CPU cores that may be on distinct physical motherboards.
 
-``fortran
+```fortran
 allocate(ns(-1:lx1+2,-1:lx2+2,-1:lx3+2,lsp))
 ```
 
