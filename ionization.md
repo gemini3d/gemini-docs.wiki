@@ -1,7 +1,16 @@
 An ionospheric simulation necessarily must address ionization processes.
-The Gemini3D software module hierarchy is depicted below.
+The Gemini3D executable that's used to run simulations is named "gemini.bin".
+`gemini.bin` is run from the command line, Python or Matlab like other executable programs one might run.
+`gemini.bin` has a built-in command line parser, help text output, etc.
 
-
-![ioniziation dependee graph](https://github.com/gemini3d/GEMINI-docs/blob/master/cmake_graph/gfx/ionization.svg)
+The Gemini3D `ionization` module "depender" graph depicts modules that depend on it.
 
 ![ionization depender graph](https://github.com/gemini3d/GEMINI-docs/blob/master/cmake_graph/gfx/ionization.dependers.svg)
+
+`multifluid` contains fluid advection routines encompassing ionization and other plasma physics.
+gemini.bin uses multifluid:fluid_adv at each simulation time step to update the plasma state for every grid point.
+
+In turn, `ionization` depends on numerous modules, including those external to Gemini3D to compute ionization at every grid point.
+The ionization "dependee" graph is large--one might view it full screen by right clicking the graphic below and picking "open image in new tab" or similar.
+
+![ionization dependee graph](https://github.com/gemini3d/GEMINI-docs/blob/master/cmake_graph/gfx/ionization.svg)
