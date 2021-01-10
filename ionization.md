@@ -21,9 +21,9 @@ The ionization module directly depends on modules:
 * MPI / mpimod: parallelization routines that send/receive data across CPU cores -- no physics
 * timeutils: time conversions -- no physics
 * grid / mesh: coordinate transformation and configuration -- no ionization physics
-* [neutral](#Neutral): implements self-consistent neutral background of the ionosphere
+* [neutral](#neutral): implements self-consistent neutral background of the ionosphere
 * fang: implements Fang 2008 (Maxwellian precipitation) and Fang 2010 (monoenergetic precipitation) papers that model ionization profiles vs. energetic particle precipitation.
-* GLOW: NCAR GLOW model (described in [GLOW](#NCAR%20GLOW) subsection below)
+* GLOW: NCAR GLOW model (described in [GLOW](#ncar-glow) subsection below)
 
 ![ionization dependee graph](https://github.com/gemini3d/GEMINI-docs/blob/master/cmake_graph/gfx/ionization.svg)
 
