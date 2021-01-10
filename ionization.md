@@ -9,6 +9,14 @@ gemini.bin contains the key ionospheric state variables and passes the variables
 The important ionospheric state variables include:
 
 * `ns`: ionized species density and electron density. There are six ions plus electrons in `ns`.
+* `nn`: neutral species density. Ion interactions with neutrals is important, including for neutral perturbations.
+* `Ts`: ion and electron temperatures
+* `Tn`: neutral temperatures
+* `vs1`, `vs2`, `vs3`: ion and electron velocities
+* `v1`, `v2`, `v3`: neutral velocities
+
+
+Additional electrodynamic state variables include: E1,E2,E3; J1,J2,J3; Phi
 
 ## Ionization: Dependers
 
