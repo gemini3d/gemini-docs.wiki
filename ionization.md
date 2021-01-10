@@ -3,19 +3,32 @@ The Gemini3D executable that's used to run simulations is named "gemini.bin".
 `gemini.bin` is run from the command line, Python or Matlab like other executable programs one might run.
 `gemini.bin` has a built-in command line parser, help text output, etc.
 
-The Gemini3D `ionization` module "depender" graph depicts modules that depend on it.
+## Ionization: Dependers
+
+The Gemini3D `ionization` module depender graph depicts modules that depend on it.
 
 ![ionization depender graph](https://github.com/gemini3d/GEMINI-docs/blob/master/cmake_graph/gfx/ionization.dependers.svg)
 
 `multifluid` contains fluid advection routines encompassing ionization and other plasma physics.
 gemini.bin uses multifluid:fluid_adv at each simulation time step to update the plasma state for every grid point.
 
+## Ionization: Dependees
+
 In turn, `ionization` depends on numerous modules, including those external to Gemini3D to compute ionization at every grid point.
-The ionization "dependee" graph is large--one might view it full screen by right clicking the graphic below and picking "open image in new tab" or similar.
+The ionization dependee graph is large--one might view it full screen by right clicking the graphic below and picking "open image in new tab" or similar.
+The ionization module directly depends on modules:
+
+* MPI / mpimod: parallelization routines that send/receive data across CPU cores -- no physics
+* timeutils: time conversions -- no physics
+* grid / mesh: coordinate transformation and configuration -- no ionization physics
+* [neutral](#Neutral): implements self-consistent neutral background of the ionosphere
+* fang: implements Fang 2008 (Maxwellian precipitation) and Fang 2010 (monoenergetic precipitation) papers that model ionization profiles vs. energetic particle precipitation.
+* GLOW: NCAR GLOW model (described in [GLOW](#NCAR%20GLOW) subsection below)
 
 ![ionization dependee graph](https://github.com/gemini3d/GEMINI-docs/blob/master/cmake_graph/gfx/ionization.svg)
 
-The Fang module is an implementation of Fang 2008 (Maxwellian) and Fang 2010 (monoenergetic) papers that model ionization profiles vs. energetic particle precipitation.
+### NCAR GLOW
+
 The [GLOW module](https://github.com/gemini3d/glow) has slight modifications from NCAR code to make GLOW work across compilers and operating systems.
 GLOW models photoionization and particle precipitation kinetics, including IR/visible/UV spectrum for the following wavelengths (Angstrom):
 
@@ -23,13 +36,16 @@ GLOW models photoionization and particle precipitation kinetics, including IR/vi
 * UV: 1356 1493 1304 3726 3644 3371 LBH(1400...1800)
 * visible: 4278 5200 5577 6300
 
+### Neutral
+
+The Gemini3D [neutral](https://github.com/gemini3d/gemini3d/tree/master/src/neutral) module and submodules use [MSIS](https://github.com/gemini3d/gemini3d/tree/master/src/vendor/msis00)  (the new MSIS v2 is planned feature in near future) to initialize the neutral ionospheric species.
 
 
  
 
 ## Other Gemini3D modules
 
-The lower two rows of the ionizatoin dependee graph describe the external libraries MPI and HDF5, which are generally useful for many type of programs.
+The lower two rows of the ionization dependee graph describe the external libraries MPI and HDF5, which are generally useful for many type of programs.
 The third row from the bottom shows the dependency on 
 [h5fortran](https://github.com/geospace-code/h5fortran), 
 [nc4fortran](https://github.com/geospace-code/nc4fortran) 
