@@ -17,5 +17,8 @@ The ionization "dependee" graph is large--one might view it full screen by right
 
 The lower two rows of the dependee graph describe the external libraries MPI and HDF5.
 These internal details are not relevant to this discussion.
-The third row from the bottom shows the dependency on `h5fortran`, `nc4fortran` and `pathlib` modules developed under NASA HDEE funding.
-They provide object-oriented Fortran interfaces to the HDF5, NetCDF4 and filesystem that are much easier for scientists to use than the complex low-level functional interfaces intended for use by software engineers.
+The third row from the bottom shows the dependency on 
+[h5fortran](https://github.com/geospace-code/h5fortran), 
+[nc4fortran](https://github.com/geospace-code/nc4fortran) 
+and `pathlib` modules developed under NASA HDEE funding.
+They provide object-oriented Fortran interfaces to the HDF5, NetCDF4 and filesystem that are easier for scientists to use than the complex low-level functional interfaces intended for use by software engineers.
