@@ -3,6 +3,13 @@ The Gemini3D executable that's used to run simulations is named "gemini.bin".
 `gemini.bin` is run from the command line, Python or Matlab like other executable programs one might run.
 `gemini.bin` has a built-in command line parser, help text output, etc.
 
+## Ionization state variables
+
+gemini.bin contains the key ionospheric state variables and passes the variables to modules for computation of ionospheric state at each time step.
+The important ionospheric state variables include:
+
+* `ns`: ionized species density and electron density. There are six ions plus electrons in `ns`.
+
 ## Ionization: Dependers
 
 The Gemini3D `ionization` module depender graph depicts modules that depend on it.
@@ -21,7 +28,7 @@ The ionization module directly depends on modules:
 * MPI / mpimod: parallelization routines that send/receive data across CPU cores -- no physics
 * timeutils: time conversions -- no physics
 * grid / mesh: coordinate transformation and configuration -- no ionization physics
-* [neutral](#neutral): implements self-consistent neutral background of the ionosphere
+* [neutral](#neutral): implements self-consistent neutral background of the ionosphere. `ionization` module only gets exospheric boundary temperature (a scalar `Tnmsis`) from `neutral` module.
 * fang: implements Fang 2008 (Maxwellian precipitation) and Fang 2010 (monoenergetic precipitation) papers that model ionization profiles vs. energetic particle precipitation.
 * GLOW: NCAR GLOW model (described in [GLOW](#ncar-glow) subsection below)
 
