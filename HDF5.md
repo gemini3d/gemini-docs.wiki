@@ -18,10 +18,10 @@ Homebrew or Macports easily enable HDF5 on MacOS.
 
 ## Windows
 
-* MSYS2 HDF5 works with GCC
+* MSYS2 (recommended) HDF5 works with GCC
 * Windows Subsystem for Linux from the Microsoft App store works well.
-* Cygwin is MISSING the Fortran HDF5 drivers.
+* Cygwin (not recommended) is MISSING the Fortran HDF5 drivers.
 
 ## Intel oneAPI 
 
-Gemini3D will autobuild the HDF5 library on Windows, Mac or Linux. Other libraries used by Gemini3D also autobuild with Intel oneAPI, GCC or other suitable compilers.
+Gemini3D will auto-build the HDF5 library on Windows, Mac or Linux. Other libraries used by Gemini3D also auto-build with Intel oneAPI, GCC or other suitable compilers.
