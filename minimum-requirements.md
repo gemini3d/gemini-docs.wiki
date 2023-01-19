@@ -1,4 +1,4 @@
-Gemini3D autobuilds almost everything, but we do assume the user's system has fundamental development tools:
+Gemini3D [external](https://github.com/gemini3d/external) builds almost everything, but we do assume the user's system has fundamental development tools:
 
 1. Fortran 2018 compiler: GCC >= 8 or Intel oneAPI
 2. Git
